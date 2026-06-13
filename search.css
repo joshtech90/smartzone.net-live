@@ -1,0 +1,312 @@
+/* =====================================================================
+   /search page + header live-search dropdown.
+
+   Two surfaces share this file because they share their structural
+   vocabulary (thumbnail + brand eyebrow + title + score chip) and
+   their CSS variables (--ink, --paper, --rule, --accent). Keeping them
+   side-by-side makes "the search look" easy to evolve coherently.
+   ===================================================================== */
+
+
+/* =====================================================================
+   /search page — hero + form
+   ===================================================================== */
+
+.srx-main { min-height: 70vh; padding: 24px 0 80px; }
+.srx-shell { max-width: 1080px; }
+
+.srx-hero {
+  margin: 16px 0 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.srx-hero-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.srx-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.srx-eyebrow .swatch {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  display: inline-block; border-radius: 50%;
+}
+.srx-hero-count {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* The search form — big, single hero element. Mono icon on the left,
+   clear button + ⌘K hint on the right. Border lifts to accent on focus
+   so the user knows the field is live. */
+.srx-form {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.srx-form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 122, 82, 0.10);
+}
+body.light .srx-form:focus-within {
+  box-shadow: 0 0 0 4px rgba(154, 52, 18, 0.10);
+}
+.srx-form-icon {
+  font-family: var(--mono); font-size: 20px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+.srx-form input[type="search"] {
+  flex: 1; min-width: 0;
+  appearance: none; -webkit-appearance: none;
+  background: transparent; border: 0; outline: 0; padding: 0;
+  font-family: var(--sans); font-size: 18px; font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.srx-form input[type="search"]::placeholder {
+  color: var(--ink-soft); font-weight: 400;
+}
+/* Strip the native ✕ from WebKit's search input — we render our own. */
+.srx-form input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.srx-form-clear {
+  background: transparent; border: 0; cursor: pointer;
+  width: 28px; height: 28px; padding: 0;
+  font-size: 22px; line-height: 1;
+  color: var(--ink-soft);
+  display: grid; place-items: center;
+  transition: color 160ms ease;
+}
+.srx-form-clear:hover { color: var(--ink); }
+.srx-form-kbd {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--ink-soft);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.srx-status {
+  margin: 18px 2px 0;
+  font-family: var(--serif); font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.srx-status em { font-style: italic; color: var(--ink); font-weight: 600; }
+.srx-status-err { color: var(--accent); }
+
+/* Empty / tip block — shown when the page first loads with no query.
+   Buttons are inline-styled to look like links with a soft tint so the
+   reader can click straight into an example query. */
+.srx-tip {
+  margin: 36px 0 0;
+  padding: 28px 32px;
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+.srx-tip h2 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.2; letter-spacing: -0.01em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.srx-tip p {
+  font-family: var(--serif); font-size: 16px; line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.srx-chip {
+  font-family: var(--mono); font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  margin: 0 1px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+  vertical-align: baseline;
+}
+.srx-chip:hover {
+  background: rgba(255, 122, 82, 0.08);
+  border-color: var(--accent);
+}
+body.light .srx-chip:hover { background: rgba(154, 52, 18, 0.08); }
+
+
+/* =====================================================================
+   /search page — grouped result sections + cards
+   ===================================================================== */
+
+.srx-results { margin: 28px 0 0; }
+.srx-group { margin: 0 0 40px; }
+.srx-group-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.srx-group-head h2 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(22px, 2.6vw, 28px);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.srx-group-count {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.srx-cards {
+  display: grid; gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Result card — a horizontal flexbox row with three slots:
+     [ thumbnail 88px ]  [ body flex-1 ]  [ score chip auto ]
+   Cards stack with a 1px hairline between them (the .srx-cards
+   background bleeds through the gap). Hover state subtly tints the
+   row + nudges the title color to accent. */
+.srx-card {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 20px; align-items: center;
+  padding: 18px 22px;
+  background: var(--bg);
+  color: var(--ink); text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
+}
+.srx-card:hover { background: var(--paper); }
+.srx-card:hover .srx-card-title { color: var(--accent); }
+
+.srx-card-thumb {
+  width: 96px; height: 96px;
+  background: var(--paper);
+  border-radius: 4px;
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.srx-card:hover .srx-card-thumb { background: var(--bg); }
+.srx-card-thumb img {
+  max-width: 88%; max-height: 88%;
+  width: auto; height: auto;
+  object-fit: contain;
+  display: block;
+}
+.srx-card-thumb-stand {
+  font-family: var(--display); font-size: 36px;
+  color: var(--ink-soft);
+  opacity: 0.5;
+}
+
+.srx-card-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.srx-card-meta {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-soft);
+  line-height: 1;
+}
+.srx-card-kind { color: var(--accent); font-weight: 600; }
+.srx-card-title {
+  font-family: var(--display); font-weight: 400;
+  font-size: 22px; line-height: 1.2;
+  letter-spacing: -0.012em;
+  margin: 0;
+  color: var(--ink);
+  transition: color 160ms ease;
+}
+.srx-card-excerpt {
+  font-family: var(--serif); font-size: 14px; line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.srx-card-excerpt mark {
+  background: rgba(255, 215, 110, 0.50);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+body.dark .srx-card-excerpt mark {
+  background: rgba(255, 215, 110, 0.30);
+  color: #fff;
+}
+
+/* Score chip — outlined ring evocative of the verdict score card, but
+   compact so it doesn't dominate the row. */
+.srx-card-score {
+  display: grid; place-items: center;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  font-family: var(--display); line-height: 1;
+  text-align: center;
+  flex-shrink: 0;
+}
+.srx-card-score .num {
+  font-size: 22px; font-weight: 400; color: var(--accent);
+}
+.srx-card-score .den {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.12em; color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* Non-review cards (rankings/brands/articles) — no score → hide the
+   slot but keep the body column from snapping to the right edge. */
+.srx-card[data-kind="ranking"] .srx-card-thumb-stand,
+.srx-card[data-kind="brand"]   .srx-card-thumb-stand,
+.srx-card[data-kind="article"] .srx-card-thumb-stand { color: var(--accent); opacity: 0.7; }
+
+@media (max-width: 720px) {
+  .srx-form { padding: 12px 14px; gap: 10px; }
+  .srx-form input[type="search"] { font-size: 16px; }
+  .srx-form-kbd { display: none; }
+  .srx-card {
+    grid-template-columns: 64px 1fr;
+    grid-template-areas: "thumb body" "thumb body";
+    gap: 14px;
+    padding: 14px 16px;
+  }
+  .srx-card-thumb { width: 64px; height: 64px; grid-area: thumb; }
+  .srx-card-body { grid-area: body; }
+  .srx-card-score {
+    width: 44px; height: 44px;
+    border-width: 1.5px;
+    grid-column: 2; grid-row: 1;
+    justify-self: end; align-self: start;
+  }
+  .srx-card-score .num { font-size: 15px; }
+  .srx-card-score .den { display: none; }
+  .srx-card-title { font-size: 18px; }
+  .srx-tip { padding: 22px; }
+}
+
+
+/* Header-search dropdown CSS is in src/styles/styles.css because
+   the header lives on every page, not just /search. */

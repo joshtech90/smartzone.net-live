@@ -1,0 +1,1075 @@
+/* =========================================================
+   Compare page — spec-only comparison table.
+   Mirrors the DE smartzone.de/geraetevergleich/ structure:
+   no scores, no pros/cons, no editorial verdict — raw specs.
+   ========================================================= */
+
+/* ---------- BREADCRUMB ---------- */
+.cmp-bread {
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cmp-bread a { color: var(--ink-soft); }
+.cmp-bread a:hover { color: var(--ink); }
+.cmp-bread .sep { margin: 0 10px; color: var(--ink-soft); }
+.cmp-bread .here { color: var(--ink); }
+
+/* ---------- HERO (tight, no photos) ---------- */
+.cmp-hero {
+  border-bottom: 1px solid var(--rule);
+  padding: 56px 0 56px;
+}
+.cmp-hero-inner { max-width: 880px; }
+.cmp-hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.18em;
+  color: var(--ink-soft); text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.cmp-hero-eyebrow .swatch {
+  display: inline-block; width: 10px; height: 10px;
+  background: var(--accent); flex: none;
+}
+.cmp-hero h1 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(48px, 6vw, 84px); line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.cmp-hero h1 em { font-style: italic; color: var(--accent); }
+.cmp-hero-sub {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: 19px; line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 560px;
+  margin: 0;
+}
+
+/* ---------- SELECTOR FORM ---------- */
+.cmp-form-section {
+  border-bottom: 1px solid var(--rule);
+  padding: 28px 0;
+  background: var(--paper);
+}
+.cmp-form-label {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.cmp-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+.cmp-field { display: flex; flex-direction: column; gap: 6px; }
+.cmp-field-num {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+/* ---------- Typeahead phone picker ----------
+   Replaces the native <select>: clicking the trigger opens a popover
+   with a real search input + filtered results (only reviewed phones).
+   Visually consistent with the header search dropdown. */
+.cmp-pick { position: relative; width: 100%; }
+.cmp-pick-trigger {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 12px 14px;
+  font-family: var(--sans); font-size: 16px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.cmp-pick-trigger:hover, .cmp-pick.is-open .cmp-pick-trigger {
+  border-color: var(--accent); outline: none;
+}
+.cmp-pick.is-open .cmp-pick-trigger { background: var(--paper); }
+.cmp-pick-trigger-empty {
+  color: var(--ink-soft);
+  font-family: var(--sans); font-size: 15px;
+}
+.cmp-pick-trigger-filled {
+  display: flex; flex-direction: column; gap: 2px;
+  min-width: 0; flex: 1;
+}
+.cmp-pick-trigger-brand {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600;
+  line-height: 1;
+}
+.cmp-pick-trigger-name {
+  font-family: var(--display); font-size: 16px; font-weight: 400;
+  letter-spacing: -0.008em; line-height: 1.15;
+  color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cmp-pick-trigger-chev {
+  color: var(--ink-soft); font-size: 12px;
+  flex-shrink: 0;
+}
+.cmp-pick-trigger-clear {
+  display: inline-grid; place-items: center;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  font-size: 18px; line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 140ms ease, color 140ms ease;
+}
+.cmp-pick-trigger-clear:hover { background: var(--rule); color: var(--ink); }
+
+.cmp-pick-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0; right: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35),
+              0 4px 12px -4px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  max-height: min(60vh, 480px);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+body.light .cmp-pick-pop {
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.15),
+              0 4px 12px -4px rgba(0, 0, 0, 0.10);
+}
+
+.cmp-pick-search {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.cmp-pick-search-icon { font-family: var(--mono); color: var(--ink-soft); font-size: 14px; }
+.cmp-pick-search input {
+  flex: 1; min-width: 0;
+  appearance: none; -webkit-appearance: none;
+  background: transparent; border: 0; outline: 0; padding: 0;
+  font-family: var(--sans); font-size: 16px;
+  color: var(--ink);
+}
+.cmp-pick-search input::placeholder { color: var(--ink-soft); }
+.cmp-pick-search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+
+.cmp-pick-empty {
+  margin: 0; padding: 24px 16px;
+  font-family: var(--serif); font-size: 14px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.cmp-pick-empty em { font-style: italic; color: var(--ink); font-weight: 600; }
+
+.cmp-pick-list {
+  list-style: none; margin: 0; padding: 6px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+.cmp-pick-list li { margin: 0; padding: 0; }
+.cmp-pick-list li.is-active .cmp-pick-row {
+  background: var(--bg);
+}
+.cmp-pick-list li.is-active .cmp-pick-row-name {
+  color: var(--accent);
+}
+
+.cmp-pick-row {
+  width: 100%;
+  display: grid; grid-template-columns: 44px 1fr auto;
+  gap: 12px; align-items: center;
+  padding: 8px 14px;
+  background: transparent; border: 0; cursor: pointer;
+  font: inherit; color: var(--ink);
+  text-align: left;
+  transition: background 120ms ease, color 120ms ease;
+}
+.cmp-pick-row:hover { background: var(--bg); }
+.cmp-pick-row-thumb {
+  width: 44px; height: 44px;
+  background: var(--bg);
+  border-radius: 4px;
+  display: grid; place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cmp-pick-row-thumb img {
+  max-width: 86%; max-height: 86%;
+  width: auto; height: auto;
+  object-fit: contain;
+  display: block;
+}
+.cmp-pick-row-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cmp-pick-row-brand {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600;
+  line-height: 1;
+}
+.cmp-pick-row-name {
+  font-family: var(--display); font-size: 15px; font-weight: 400;
+  letter-spacing: -0.005em; line-height: 1.2;
+  color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: color 160ms ease;
+}
+.cmp-pick-row-score {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  flex-shrink: 0;
+}
+.cmp-submit {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  padding: 14px 28px;
+  font-family: var(--mono); font-size: 12px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, transform 140ms ease;
+}
+.cmp-submit:hover { background: var(--ink); color: var(--bg); transform: translateY(-1px); }
+body:not(.light) .cmp-submit:hover { background: var(--pop); color: #0b0c0d; }
+
+/* ---------- View toggle (Main / Full specs) ----------
+   Sits between the device picker and the spec table. The previous
+   incarnation was a quiet inline bar that readers missed entirely;
+   this version uses an accent-tinted background, a real heading,
+   and chunky 2-column pills so the control is visible-at-a-glance.
+
+   Layout:
+     ┌──────────────────────────────────────────────────────────┐
+     │  ● VIEW MODE                                             │
+     │  Showing the *essentials*.                               │
+     │  Hint copy underneath                                    │
+     │  ┌───────────────────┬───────────────────┐               │
+     │  │ ▣  Main specs     │ ▤  Full specs     │  ← pills      │
+     │  │    The headline …  │    Every row …    │               │
+     │  └───────────────────┴───────────────────┘               │
+     └──────────────────────────────────────────────────────────┘ */
+.cmp-view-section {
+  padding: 32px 0;
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--accent) 6%, var(--bg)) 0%,
+    var(--bg) 100%);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+body.light .cmp-view-section {
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--accent) 4%, var(--bg)) 0%,
+    var(--bg) 100%);
+}
+.cmp-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+}
+.cmp-view-head { min-width: 0; }
+.cmp-view-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.cmp-view-eyebrow .swatch {
+  display: inline-block; width: 8px; height: 8px;
+  background: var(--accent); border-radius: 50%;
+}
+.cmp-view-title {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.cmp-view-title em { font-style: italic; color: var(--accent); }
+.cmp-view-hint {
+  font-family: var(--serif); font-size: 14px; line-height: 1.4;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.cmp-view-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  width: 480px; max-width: 100%;
+  background: var(--bg);
+  box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.25);
+}
+body.light .cmp-view-pills { box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.12); }
+
+.cmp-view-pill {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-right: 1.5px solid var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--sans);
+  position: relative;
+  transition: background 160ms ease, color 160ms ease;
+}
+.cmp-view-pill:last-child { border-right: 0; }
+.cmp-view-pill:hover:not(.is-active) {
+  background: var(--paper);
+}
+.cmp-view-pill.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+.cmp-view-pill.is-active::after {
+  /* Crisp white indicator dot top-right confirms the selected state
+     even on a screenshot or for colour-impaired readers. */
+  content: "";
+  position: absolute;
+  top: 10px; right: 12px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.cmp-view-pill-icon {
+  display: grid; place-items: center;
+  width: 28px; height: 28px;
+  flex-shrink: 0;
+  color: inherit;
+}
+.cmp-view-pill-icon svg { width: 24px; height: 24px; display: block; }
+.cmp-view-pill-body {
+  display: flex; flex-direction: column; gap: 2px;
+  min-width: 0;
+}
+.cmp-view-pill-title {
+  font-family: var(--display); font-weight: 400;
+  font-size: 19px; line-height: 1.1;
+  letter-spacing: -0.014em;
+  color: inherit;
+}
+.cmp-view-pill-sub {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: inherit;
+  opacity: 0.74;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cmp-view-pill.is-active .cmp-view-pill-sub { opacity: 0.88; }
+
+@media (max-width: 880px) {
+  .cmp-view { grid-template-columns: 1fr; gap: 22px; }
+  .cmp-view-pills { width: 100%; }
+}
+@media (max-width: 540px) {
+  .cmp-view-section { padding: 24px 0; }
+  .cmp-view-pill { padding: 12px 14px; gap: 10px; }
+  .cmp-view-pill-icon { width: 24px; height: 24px; }
+  .cmp-view-pill-icon svg { width: 20px; height: 20px; }
+  .cmp-view-pill-title { font-size: 15px; }
+  .cmp-view-pill-sub { font-size: 9px; letter-spacing: 0.12em; }
+}
+
+/* ---------- EMPTY HINTS ---------- */
+.cmp-hint {
+  padding: 72px 0 96px;
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+}
+.cmp-hint p {
+  font-family: var(--serif); font-style: italic;
+  font-size: 22px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ---------- TABLE WRAPPER (horizontal scroll on mobile) ---------- */
+.cmp-table-wrap {
+  border-bottom: 1px solid var(--rule);
+  padding: 48px 0 56px;
+}
+.cmp-table-scroll {
+  overflow-x: auto;
+}
+/* Fixed-thirds layout (GSMArena-style):
+   - slim label column on the left
+   - three equal-width device columns regardless of how many slots are filled
+   `table-layout: fixed` ignores intrinsic content width and respects
+   the <col> widths set in the colgroup. */
+.cmp-table {
+  width: 100%;
+  min-width: 760px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-top: 1px solid var(--rule);
+}
+.cmp-table col.cmp-col-label { width: 170px; }
+.cmp-table col.cmp-col-dev   { width: calc((100% - 170px) / 3); }
+
+.cmp-table th, .cmp-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.cmp-table th:last-child, .cmp-table td:last-child { border-right: 0; }
+
+/* Row-label (leftmost) column */
+.cmp-table .cmp-rl {
+  background: var(--bg);
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft);
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+/* Empty-slot cells in spec rows — keep the column space but suppress
+   the dash so the eye flows past it. */
+.cmp-table .cmp-cell-empty {
+  background: transparent;
+  /* Faint vertical hint that the column exists without competing for
+     attention with real cells. */
+  background-image: linear-gradient(180deg,
+    transparent 0, transparent calc(50% - 8px),
+    var(--rule) calc(50% - 8px), var(--rule) calc(50% + 8px),
+    transparent calc(50% + 8px), transparent 100%);
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Empty device-header placeholder */
+.cmp-dev-cell-empty {
+  background: var(--paper);
+  /* Match the filled-cell vertical rhythm */
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+.cmp-dev-empty {
+  width: 100%; min-height: 180px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px;
+  background: transparent;
+  border: 1.5px dashed var(--rule);
+  border-radius: 6px;
+  padding: 24px 12px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+.cmp-dev-empty:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(255, 122, 82, 0.04);
+}
+body.light .cmp-dev-empty:hover { background: rgba(154, 52, 18, 0.04); }
+.cmp-dev-empty-icon {
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+}
+.cmp-dev-empty-icon svg { width: 36px; height: 36px; }
+.cmp-dev-empty-lab {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Section-group header row — light-grey full-width band with icon + label */
+.cmp-section-row td {
+  background: var(--paper);
+  padding: 18px 20px;
+  border-right: 0;
+}
+.cmp-section-row .cmp-section-head {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink);
+}
+.cmp-section-row .cmp-section-icon {
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  color: var(--ink);
+  flex: none;
+}
+.cmp-section-row .cmp-section-icon svg { width: 18px; height: 18px; display: block; }
+
+/* Spec rows */
+.cmp-spec-row .cmp-rl {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cmp-spec-row td {
+  font-family: var(--serif); font-size: 16px; line-height: 1.4;
+  color: var(--ink);
+}
+.cmp-spec-row td.dim {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* Yes/no glyphs — rendered as plain text in a fixed-width inline-block
+   so the glyph sits at the cell's text-baseline left edge, identical
+   to where the em-dash (—) would land for missing values. */
+.cmp-yes, .cmp-no {
+  display: inline-block;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  /* All three indicators (Yes / No / DASH) share the same intrinsic
+     position because they're plain text in the same cell padding. */
+}
+.cmp-yes { color: oklch(0.72 0.18 145); }
+.cmp-no  { color: oklch(0.62 0.20 27); }
+
+/* ---------- DEVICE HEADER ROW (sticky on vertical scroll) ---------- */
+.cmp-device-row { position: sticky; top: 0; z-index: 8; }
+.cmp-device-row td, .cmp-device-row th {
+  background: var(--bg);
+  border-bottom: 2px solid var(--ink);
+}
+.cmp-device-row .cmp-rl { background: var(--bg); }
+.cmp-dev {
+  display: flex; flex-direction: column; gap: 12px;
+  min-width: 0;
+}
+.cmp-dev-photo {
+  width: 96px; height: 96px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  display: grid; place-items: center;
+  padding: 6px;
+}
+.cmp-dev-photo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.cmp-dev-name {
+  font-family: var(--display); font-weight: 400;
+  font-size: 22px; line-height: 1.05; letter-spacing: -0.018em;
+  color: var(--ink);
+  text-decoration: none;
+  text-wrap: balance;
+}
+.cmp-dev-name:hover { color: var(--accent); }
+
+/* "Read full review →" link directly under the phone name in the
+   device-header cell. Sits visually right after the name so the
+   reader's eye flows straight into the review without scrolling. */
+.cmp-dev-review {
+  display: inline-flex; align-items: center; gap: 6px;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 6px 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+.cmp-dev-review:hover {
+  transform: translateY(-1px);
+  background: var(--ink); color: var(--bg);
+}
+body:not(.light) .cmp-dev-review:hover { background: var(--pop); color: #0b0c0d; }
+
+.cmp-dev-brand {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cmp-dev-date {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cmp-dev-rl {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- DIMENSION VISUAL (SVG silhouettes scaled to mm) ---------- */
+.cmp-dimviz-row td { padding: 22px 20px; }
+.cmp-dimviz {
+  display: flex; gap: 28px;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-height: 180px;
+}
+.cmp-dimviz-item {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.cmp-dimviz-rect {
+  border: 1px solid var(--ink-soft);
+  background: rgba(255,122,82,0.08);
+  border-radius: 14px;
+}
+.cmp-dimviz-cap {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ---------- Camera samples gallery + lightbox ----------
+   Inline strip per phone inside the Main-camera section. Each thumb
+   opens a single unified lightbox that cycles across phones, so
+   readers can flick through samples without leaving the compare page.
+   Designed compact: ~120px thumb height, no oversized hero. */
+.cmp-cam-row td { padding: 12px 20px 24px; }
+.cmp-cam-empty {
+  padding: 18px;
+  text-align: center;
+  font-family: var(--serif); font-style: italic;
+  color: var(--ink-soft);
+}
+.cmp-cam-strips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px 18px;
+}
+.cmp-cam-strip { min-width: 0; }
+.cmp-cam-strip-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+.cmp-cam-strip-name {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.20em; text-transform: uppercase;
+  color: var(--ink); font-weight: 600;
+}
+.cmp-cam-strip-link {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cmp-cam-strip-link:hover { text-decoration: underline; }
+
+.cmp-cam-strip-thumbs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+  /* Firefox / standards-aware browsers: slim track in editorial tones,
+     accent-tinted thumb that picks up on hover via the wrapper rule. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+}
+/* WebKit scrollbar — track is a 1px hairline below the thumb row so
+   the strip's bottom edge reads as a unified element instead of a
+   floating bar. */
+.cmp-cam-strip-thumbs::-webkit-scrollbar {
+  height: 6px;
+  background: transparent;
+}
+.cmp-cam-strip-thumbs::-webkit-scrollbar-track {
+  background: transparent;
+  border-top: 1px solid var(--rule);
+  margin: 0 2px;
+}
+.cmp-cam-strip-thumbs::-webkit-scrollbar-thumb {
+  background: var(--ink-soft);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  min-width: 24px;
+  transition: background 160ms ease;
+}
+.cmp-cam-strip-thumbs:hover::-webkit-scrollbar-thumb,
+.cmp-cam-strip-thumbs::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+.cmp-cam-strip-thumbs:hover {
+  scrollbar-color: var(--accent) transparent;
+}
+.cmp-cam-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 120px; height: 120px;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+.cmp-cam-thumb:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.cmp-cam-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cmp-cam-thumb-tag {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 4px 6px;
+  font-family: var(--mono); font-size: 8.5px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(0deg,
+    rgba(0,0,0,0.78) 0%,
+    rgba(0,0,0,0.55) 70%,
+    rgba(0,0,0,0) 100%);
+  text-align: left;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Lightbox — full-viewport modal. Backdrop dims the page, frame
+   centres the image, caption pinned at the bottom. */
+.cmp-cam-lightbox {
+  position: fixed; inset: 0;
+  z-index: 9999;
+  display: grid; place-items: center;
+}
+.cmp-cam-lightbox-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0, 0, 0, 0.86);
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
+}
+.cmp-cam-lightbox-frame {
+  position: relative;
+  max-width: min(92vw, 1400px);
+  max-height: 92vh;
+  margin: 0;
+  display: flex; flex-direction: column;
+  gap: 0;
+}
+.cmp-cam-lightbox-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92vh - 90px); /* leave room for caption */
+  width: auto; height: auto;
+  object-fit: contain;
+  background: #000;
+  border-radius: 4px;
+}
+.cmp-cam-lightbox-cap {
+  margin: 0;
+  padding: 14px 4px 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px;
+  color: #f4efe6;
+}
+.cmp-cam-lightbox-cap-meta {
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 0;
+}
+.cmp-cam-lightbox-cap-phone {
+  font-family: var(--display); font-size: 18px; font-weight: 400;
+  color: #f4efe6;
+  letter-spacing: -0.01em;
+}
+.cmp-cam-lightbox-cap-sec {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.65);
+}
+.cmp-cam-lightbox-cap-actions {
+  display: flex; align-items: center; gap: 16px;
+}
+.cmp-cam-lightbox-cap-pos {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(244, 239, 230, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+.cmp-cam-lightbox-cap-cta {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  transition: background 160ms ease, color 160ms ease;
+}
+.cmp-cam-lightbox-cap-cta:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cmp-cam-lightbox-close,
+.cmp-cam-lightbox-prev,
+.cmp-cam-lightbox-next {
+  position: absolute;
+  z-index: 1;
+  background: rgba(20, 20, 22, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f4efe6;
+  cursor: pointer;
+  display: grid; place-items: center;
+  font-family: var(--sans); line-height: 1;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.cmp-cam-lightbox-close:hover,
+.cmp-cam-lightbox-prev:hover,
+.cmp-cam-lightbox-next:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.cmp-cam-lightbox-close {
+  top: 22px; right: 22px;
+  width: 42px; height: 42px;
+  font-size: 26px; font-weight: 300;
+  border-radius: 50%;
+}
+.cmp-cam-lightbox-prev,
+.cmp-cam-lightbox-next {
+  top: 50%; transform: translateY(-50%);
+  width: 48px; height: 60px;
+  font-size: 32px; font-weight: 300;
+  border-radius: 4px;
+}
+.cmp-cam-lightbox-prev { left: 22px; }
+.cmp-cam-lightbox-next { right: 22px; }
+
+@media (max-width: 720px) {
+  .cmp-cam-strips { gap: 18px 14px; }
+  .cmp-cam-thumb { width: 96px; height: 96px; }
+  .cmp-cam-lightbox-close { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 22px; }
+  .cmp-cam-lightbox-prev,
+  .cmp-cam-lightbox-next { width: 38px; height: 48px; font-size: 24px; }
+  .cmp-cam-lightbox-prev { left: 8px; }
+  .cmp-cam-lightbox-next { right: 8px; }
+  .cmp-cam-lightbox-cap-actions { width: 100%; justify-content: space-between; }
+}
+
+/* ---------- Benchmark / battery charts ---------- */
+.cmp-chart-row td { padding: 12px 20px 24px; }
+.cmp-chart {
+  display: flex; flex-direction: column;
+  gap: 22px;
+}
+.cmp-chart-empty {
+  padding: 22px;
+  text-align: center;
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.cmp-chart-metric { }
+.cmp-chart-metric-head {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 8px;
+}
+.cmp-chart-metric-lab {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); font-weight: 600;
+}
+.cmp-chart-metric-unit {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cmp-chart-rows {
+  display: flex; flex-direction: column;
+  gap: 8px;
+}
+.cmp-chart-row-bar {
+  display: grid;
+  grid-template-columns: 180px 1fr 110px;
+  gap: 14px; align-items: center;
+}
+.cmp-chart-name {
+  font-family: var(--display); font-weight: 400;
+  font-size: 14px;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cmp-chart-track {
+  display: block;
+  height: 18px;
+  background: var(--paper);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.cmp-chart-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 220ms ease;
+}
+/* Differentiate the three slots with a graduated accent so reading
+   left-to-right (slot 1 → slot 2 → slot 3) feels intentional. */
+.cmp-chart-row-bar[data-slot="0"] .cmp-chart-fill { background: var(--accent); }
+.cmp-chart-row-bar[data-slot="1"] .cmp-chart-fill { background: oklch(0.62 0.20 27); }
+.cmp-chart-row-bar[data-slot="2"] .cmp-chart-fill { background: oklch(0.72 0.16 250); }
+.cmp-chart-val {
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .cmp-chart-row-bar {
+    grid-template-columns: 110px 1fr 70px;
+    gap: 10px;
+  }
+  .cmp-chart-name { font-size: 12px; }
+  .cmp-chart-val  { font-size: 11px; }
+}
+
+/* ---------- PER-COLUMN FOOTER (below table) ---------- */
+.cmp-footer-section {
+  padding: 40px 0 64px;
+  border-bottom: 1px solid var(--rule);
+}
+/* Always 4 cells: label + 3 device columns, mirroring the table above.
+   Each device column = exactly 1/3 of the remaining width, regardless
+   of how many slots are filled. */
+.cmp-footer-grid {
+  display: grid;
+  grid-template-columns: 170px repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+.cmp-footer-grid > div {
+  padding: 24px 20px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  min-height: 100px;
+}
+.cmp-footer-grid > div:last-child { border-right: 0; }
+.cmp-footer-cell-empty { background: transparent; }
+.cmp-footer-rl {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cmp-footer-cell {
+  display: flex; flex-direction: column; gap: 12px; align-items: flex-start;
+}
+.cmp-foot-review {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 140ms ease, transform 140ms ease;
+}
+.cmp-foot-review:hover { transform: translateY(-1px); background: var(--ink); color: var(--bg); }
+body:not(.light) .cmp-foot-review:hover { background: var(--pop); color: #0b0c0d; }
+.cmp-foot-date {
+  font-family: var(--mono); font-size: 10.5px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cmp-foot-where {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 4px;
+  text-decoration: none;
+}
+.cmp-foot-where:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- TRUST LINE ---------- */
+.cmp-trust {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cmp-trust-inner {
+  display: flex; align-items: center; gap: 16px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cmp-trust-mark {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--display); font-size: 18px; letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.cmp-trust-mark .dot {
+  width: 10px; height: 10px; background: var(--accent); display: inline-block;
+}
+.cmp-trust .sep {
+  width: 1px; height: 18px; background: var(--rule);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+  .cmp-form { grid-template-columns: 1fr 1fr; }
+  .cmp-footer-grid { grid-template-columns: 1fr; }
+  .cmp-footer-grid > div { border-right: 0; }
+  /* On medium screens the device columns get cramped; horizontal scroll
+     kicks in via .cmp-table-scroll's overflow-x: auto. The fixed-thirds
+     min-width preserves the layout's proportions. */
+  .cmp-table { min-width: 880px; }
+}
+@media (max-width: 760px) {
+  .cmp-form { grid-template-columns: 1fr; }
+  .cmp-table col.cmp-col-label { width: 130px; }
+  .cmp-table .cmp-rl {
+    padding-right: 10px; font-size: 12px;
+    position: sticky; left: 0;
+    background: var(--bg);
+    z-index: 1;
+    box-shadow: 4px 0 8px rgba(0,0,0,0.25);
+  }
+  .cmp-dev-photo { width: 72px; height: 72px; }
+  .cmp-dev-name { font-size: 18px; line-height: 1.2; }
+  .cmp-dev-empty { min-height: 140px; padding: 18px 8px; }
+  .cmp-dev-empty-icon { width: 40px; height: 40px; }
+  .cmp-dev-empty-icon svg { width: 28px; height: 28px; }
+  .cmp-table-scroll { -webkit-overflow-scrolling: touch; }
+}

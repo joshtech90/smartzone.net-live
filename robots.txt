@@ -1,0 +1,115 @@
+User-agent: *
+Allow: /
+
+# Search results pages live under /search?q=… and /reviews?q=… —
+# filtered views of canonical archives, no unique content. Crawler
+# budget should be spent on the real pages instead. Canonical link
+# tags already strip the query, so this is belt-and-braces.
+Disallow: /*?q=
+Disallow: /*?utm_
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+Disallow: /*?mc_cid=
+Disallow: /*?mc_eid=
+
+# Brand-filtered archive views (?brand=xiaomi etc.) are filtered
+# subsets of /reviews. The canonical link already strips the query,
+# so they dedup to /reviews — this Disallow stops crawlers wasting
+# requests on them in the first place.
+Disallow: /reviews?brand=
+Disallow: /reviews/?brand=
+
+# Reviews archive also accepts ?year=, ?sort=, ?author= as filter
+# params. Same canonical-strip story — no unique content, just
+# different orderings of the same archive rows.
+Disallow: /reviews?year=
+Disallow: /reviews?sort=
+Disallow: /reviews?author=
+
+# Compare page query-stringed picks (?a=…&b=…). The canonical link
+# strips the query so every pair dedupes to /compare — letting
+# crawlers fetch each of N×N combinations would just be waste.
+Disallow: /compare?
+
+# 404 page is reachable as a direct URL on some hosts; the page itself
+# carries `noindex`, but the explicit Disallow stops crawlers wasting
+# requests fetching it.
+Disallow: /404
+
+# -----------------------------------------------------------------------
+# AI training crawlers — explicitly allowed for now.
+# smartzone.net is an English-language reference site;
+# allowing LLM training surfaces our writing in ChatGPT / Claude /
+# Perplexity answers, which is a free distribution channel. Flip
+# any of these to `Disallow: /` to opt out per-bot.
+# -----------------------------------------------------------------------
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+# Bots we don't want — too aggressive on rate or known content scrapers.
+User-agent: Bytespider
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: MJ12bot
+Crawl-delay: 10
+
+# -----------------------------------------------------------------------
+# Sitemaps — the canonical index plus our per-locale streams.
+# -----------------------------------------------------------------------
+
+Sitemap: https://smartzone.net/sitemap-index.xml

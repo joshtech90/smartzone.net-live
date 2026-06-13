@@ -1,0 +1,52 @@
+{
+  "name": "Smartzone International",
+  "short_name": "Smartzone",
+  "description": "Independent smartphone reviews, rankings and comparisons.",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "minimal-ui",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "natural",
+  "theme_color": "#0b0c0d",
+  "background_color": "#0b0c0d",
+  "lang": "en",
+  "categories": ["news", "magazines", "technology", "lifestyle"],
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Reviews",
+      "short_name": "Reviews",
+      "description": "Every smartphone we've tested",
+      "url": "/reviews",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Rankings",
+      "short_name": "Rankings",
+      "description": "Best phones, sorted",
+      "url": "/rankings",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Compare",
+      "short_name": "Compare",
+      "description": "Spec-by-spec smartphone comparison",
+      "url": "/compare",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Search",
+      "short_name": "Search",
+      "description": "Search all reviews",
+      "url": "/search",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

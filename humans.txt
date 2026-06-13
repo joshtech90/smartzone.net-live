@@ -1,0 +1,24 @@
+/* humans.txt — http://humanstxt.org/  /*
+
+/* TEAM */
+    Editor-in-Chief: Joscha Becking
+    Co-Founder & Editor-in-Chief: Jonas Andre
+    Reviewers: Lennart, Max Drechsel, Erik Zürrlein
+    Location: Cologne, Germany
+    Contact: editorial [at] smartzone.net
+
+/* THANKS */
+    The German Smartzone editorial team for the source content
+    we mirror and translate.
+    Pixel-peep reviewers who pointed out the sub-scores didn't
+    survive the v1 import.
+
+/* SITE */
+    Built: 2026
+    Standards: HTML5, ES2022, Schema.org, hreflang, OpenGraph
+    Components: Astro 5, React 18 (islands)
+    Fonts: Newsreader, Geist, Geist Mono, Instrument Serif
+    Hosting: Netlify / Vercel
+    Mirror: smartzone.de (German edition)
+    Sister-feed: /rss.xml, /reviews/rss.xml
+    Open data: /search-index.json (full-text), /sitemap-index.xml

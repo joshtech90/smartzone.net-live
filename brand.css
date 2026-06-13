@@ -1,0 +1,492 @@
+/* =========================================================
+   Brand-hub page (Xiaomi.html, Apple.html, …)
+   Pairs with brand.jsx and brands-data.js.
+   Inherits all tokens from styles.css. No brand tinting beyond
+   the small hero accent dot — every other accented element
+   uses the global --accent token.
+   ========================================================= */
+
+/* ---------- Hero byline (E-E-A-T) ---------- */
+.bx-hero-byline {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-soft);
+  margin-top: 14px;
+}
+.bx-hero-byline a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.bx-hero-byline a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Lineup CTA (single canonical link per hub) ---------- */
+.bx-lineup-cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 24px; padding: 14px 22px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.bx-lineup-cta:hover { background: var(--accent); color: var(--bg); }
+
+/* ---------- Featured-empty CTA ---------- */
+.bx-featured-empty .bx-featured-cta {
+  display: flex; align-items: baseline; gap: 18px;
+  padding: 24px 28px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  transition: background .12s ease;
+}
+.bx-featured-empty .bx-featured-cta:hover { background: var(--paper); }
+.bx-featured-empty .lab {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent);
+}
+.bx-featured-empty .head {
+  font-family: var(--display); font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 400; letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+/* ---------- Related-brand mark — real logo or mono fallback ---------- */
+.bx-related-card img.bx-related-mark {
+  width: 40px; height: 40px; object-fit: contain;
+  display: block;
+}
+
+/* ---------- BREADCRUMB ---------- */
+.bx-bread {
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bx-bread a { color: var(--ink-soft); }
+.bx-bread a:hover { color: var(--ink); }
+.bx-bread .sep { margin: 0 10px; color: var(--ink-soft); }
+.bx-bread .here { color: var(--ink); }
+
+/* ---------- HERO ---------- */
+.bx-hero {
+  border-bottom: 1px solid var(--rule);
+  padding: 56px 0 64px;
+  background: var(--bg);
+}
+.bx-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 64px;
+  align-items: end;
+}
+/* Brand mark — sits above the eyebrow, in brand accent.
+   Logo asset OR letter monogram; both share the same footprint. */
+.bx-mark {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 128px;
+  margin-bottom: 28px;
+  color: var(--bx-accent, var(--accent));
+}
+.bx-mark-logo img {
+  height: 100%;
+  width: auto;
+  max-width: 320px;
+  object-fit: contain;
+  display: block;
+}
+.bx-mark-mono {
+  font-family: var(--display, var(--serif));
+  font-weight: 400;
+  font-style: italic;
+  font-size: 120px;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+.bx-mark-mono span { display: block; }
+@media (max-width: 900px) {
+  .bx-mark { height: 96px; margin-bottom: 20px; }
+  .bx-mark-mono { font-size: 88px; }
+}
+
+/* Editorial tail — long-form perspective slot between lineup & related */
+.bx-tail {
+  padding: 56px 0 64px;
+  border-top: 1px solid var(--rule);
+}
+.bx-tail-prose {
+  max-width: 720px;
+  margin: 18px auto 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.bx-tail-prose p { margin: 0 0 18px; }
+.bx-tail-prose p:last-child { margin-bottom: 0; }
+.bx-tail-prose p:first-of-type::first-letter {
+  font-family: var(--display, var(--serif));
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  float: left;
+  margin: 4px 10px 0 0;
+  color: var(--bx-accent, var(--accent));
+}
+
+.bx-eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.bx-eyebrow .swatch {
+  width: 10px; height: 10px;
+  background: var(--bx-accent, var(--accent));
+  flex: none;
+}
+
+/* H1 matches the legal-page H1 (clamp(36px,5vw,48px)).
+   No italic accent word — just the brand name. */
+.bx-hero h1 {
+  font-family: var(--display, var(--serif));
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 48px);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 18px;
+  max-width: none;
+  text-wrap: pretty;
+}
+
+.bx-tagline {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-weight: 400;
+  max-width: 56ch;
+  margin: 0;
+}
+
+.bx-hero-meta {
+  border-left: 1px solid var(--rule);
+  padding-left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bx-hero-meta dt {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+  font-size: 10px;
+}
+.bx-hero-meta dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-family: var(--serif);
+  font-style: italic;
+}
+.bx-hero-meta a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.bx-hero-meta a:hover { border-color: var(--ink); }
+
+/* ---------- INTRO (slim, single-column prose) ---------- */
+.bx-intro {
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--rule);
+}
+.bx-intro-body {
+  max-width: 640px;
+}
+.bx-intro-body p {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-weight: 400;
+}
+.bx-intro-body p:last-child { margin-bottom: 0; }
+
+/* ---------- SHARED SECTION HEAD ---------- */
+.bx-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 18px;
+}
+.bx-section-title {
+  font-family: var(--display, var(--serif));
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 36px);
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.05;
+}
+.bx-section-eyebrow {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- FEATURED ROW ---------- */
+.bx-featured {
+  padding: 64px 0 72px;
+  border-bottom: 1px solid var(--rule);
+}
+.bx-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+/* Brand-hub cards re-use the .rvx-fcard class. We just hide
+   the brand stamp (page is already brand-scoped). */
+.bx-featured-grid .rvx-fcard-brand { display: none; }
+
+/* ---------- LINEUP ---------- */
+.bx-lineup {
+  padding: 64px 0 72px;
+  border-bottom: 1px solid var(--rule);
+}
+.bx-lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+.bx-lineup-card {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 32px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bg);
+  transition: background 0.15s, color 0.15s;
+}
+.bx-lineup-card:hover {
+  background: var(--paper, #f6f4ee);
+}
+.bx-lineup-card h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  margin: 0;
+  letter-spacing: -0.01em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+}
+.bx-lineup-card p {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--ink-soft);
+}
+.bx-lineup-card .bx-lc-cta {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+/* ---------- PULL QUOTE (uses --accent, not brand color) ---------- */
+.bx-pullquote {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.bx-pullquote blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  max-width: 1000px;
+  text-wrap: pretty;
+}
+.bx-pullquote blockquote::before {
+  content: "“";
+  display: block;
+  font-size: 96px;
+  line-height: 0.6;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.bx-pullquote .bx-attr {
+  display: block;
+  margin-top: 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--ink-soft);
+}
+
+/* ---------- RELATED BRANDS (no brand tinting) ---------- */
+.bx-related {
+  padding: 64px 0 72px;
+  border-bottom: 1px solid var(--rule);
+}
+.bx-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.bx-related-card {
+  border: 1px solid var(--rule);
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bg);
+  transition: border-color 0.15s, background 0.15s;
+}
+.bx-related-card:hover {
+  border-color: var(--ink);
+  background: var(--paper, transparent);
+}
+.bx-related-mark {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  background: var(--paper, #f6f4ee);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  flex: 0 0 36px;
+}
+.bx-related-card .bx-rc-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-style: italic;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+}
+.bx-related-card .bx-rc-meta {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- STUB CALLOUT (when intro & featured both empty) ---------- */
+.bx-stub {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.bx-stub-inner {
+  max-width: 720px;
+  border-left: 3px solid var(--accent);
+  padding-left: 28px;
+}
+.bx-stub-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.bx-stub h2 {
+  font-family: var(--display, var(--serif));
+  font-size: clamp(28px, 3.4vw, 36px);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+.bx-stub p {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+.bx-stub-cta {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 4px;
+}
+.bx-stub-cta:hover { border-color: var(--ink); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .bx-hero { padding: 36px 0 44px; }
+  .bx-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .bx-hero-meta {
+    border-left: none; padding-left: 0;
+    border-top: 1px solid var(--rule); padding-top: 24px;
+  }
+  .bx-intro { padding: 44px 0 52px; }
+  .bx-intro-body p { font-size: 17px; }
+
+  .bx-featured { padding: 48px 0 56px; }
+  .bx-featured-grid { grid-template-columns: 1fr; }
+
+  .bx-lineup { padding: 48px 0 56px; }
+  .bx-lineup-grid { grid-template-columns: 1fr; }
+  .bx-lineup-card { padding: 26px 22px; }
+  .bx-lineup-card h3 { font-size: 24px; }
+
+  .bx-pullquote { padding: 48px 0; }
+  .bx-related { padding: 48px 0 56px; }
+  .bx-related-grid { grid-template-columns: 1fr; }
+  .bx-stub { padding: 48px 0; }
+
+  .bx-section-head {
+    flex-direction: column; gap: 6px; align-items: flex-start;
+  }
+  .bx-section-eyebrow { margin-left: 0; }
+}

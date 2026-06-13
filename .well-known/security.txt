@@ -1,0 +1,19 @@
+# smartzone.net — Security Disclosure Policy
+# https://securitytxt.org/
+#
+# Report a security issue: email below. We respond within 72h, usually faster.
+# No bug bounty — this is editorial publishing infrastructure, not a SaaS.
+# A good-faith report gets a public credit on /ethics and our genuine thanks.
+
+Contact: mailto:security@smartzone.net
+Contact: mailto:editorial@smartzone.net
+Expires: 2027-05-19T00:00:00.000Z
+Preferred-Languages: en, de
+Canonical: https://smartzone.net/.well-known/security.txt
+Policy: https://smartzone.net/ethics
+
+# Out of scope:
+#   - Affiliate-link disclosures (those live on /affiliate-disclosure)
+#   - Editorial-content disagreements (use editorial@ instead)
+#   - Anything on smartzone.de — that's the German sister site
+#     with its own contact route; they publish their own .well-known/.

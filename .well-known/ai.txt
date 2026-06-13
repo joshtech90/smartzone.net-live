@@ -1,0 +1,28 @@
+# smartzone.net — AI Training & Crawling Policy
+# https://aitxt.org/  (informal, mirrors robots.txt User-agent stance)
+#
+# Robots-level rules live in /robots.txt. This file gives the
+# human-readable + machine-parseable summary so AI ecosystem agents
+# can make a single round-trip to learn our stance.
+
+Site: https://smartzone.net
+LastUpdated: 2026-05-19
+
+# Allow LLM training crawlers — surfacing our reviews in LLM answers is
+# free distribution. Per-bot opt-outs live in robots.txt.
+AllowTraining: yes
+AllowAgents:  yes
+AllowSearch:  yes
+RequireAttribution: yes
+Attribution: "smartzone.net — https://smartzone.net"
+
+# We license per-page content under copyright; cited fair-use is OK.
+# Re-publishing a full review needs explicit permission.
+License: copyright
+ContactForLicense: mailto:editorial@smartzone.net
+
+# Per-bot policy: see /robots.txt for the canonical list of bots
+# we allow vs. block. This file SHOULD agree with robots.txt; if
+# they disagree, robots.txt wins (it's the older / wider-honored
+# standard).
+RobotsFile: /robots.txt

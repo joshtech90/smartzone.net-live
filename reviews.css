@@ -1,0 +1,985 @@
+/* Reviews index page styles.
+   Inherits all tokens from styles.css — uses --bg, --ink, --ink-soft, --rule,
+   --paper, --accent, --pop, --deep + the four font families. */
+
+/* =========================================================
+   HERO (compact, ~260px)
+   ========================================================= */
+.rvx-hero {
+  padding: 56px 0 48px;
+  border-bottom: 1px solid var(--rule);
+}
+.rvx-hero-eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-soft);
+  display: flex; gap: 12px; align-items: center;
+  margin-bottom: 18px;
+}
+.rvx-hero-eyebrow .swatch {
+  width: 10px; height: 10px; background: var(--accent); display: inline-block;
+}
+.rvx-hero-h1 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(44px, 6.4vw, 96px);
+  line-height: 0.98; letter-spacing: -0.026em;
+  margin-bottom: 18px;
+  text-wrap: balance;
+  max-width: 16ch;
+}
+.rvx-hero-h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+.rvx-hero-sub {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45; color: var(--ink-soft);
+  max-width: 56ch;
+}
+
+/* Breadcrumb above hero — matches the visible breadcrumb on review
+   and brand pages, mirrors the JSON-LD BreadcrumbList in Reviews.astro. */
+.rvx-crumb {
+  margin-bottom: 18px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.10em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.rvx-crumb ol {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-wrap: wrap; gap: 0;
+}
+.rvx-crumb li { display: inline-flex; align-items: center; }
+.rvx-crumb a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rvx-crumb a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.rvx-crumb .sep { margin: 0 8px; opacity: 0.6; }
+.rvx-crumb [aria-current="page"] { color: var(--ink); opacity: 0.85; }
+
+/* TLDR paragraph — gives Google a real body-copy paragraph beyond the
+   card titles. Visually softer than the hero sub. */
+.rvx-hero-tldr {
+  margin-top: 18px;
+  font-family: var(--body, var(--serif)); font-style: normal;
+  font-size: 15px; line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+
+/* In-page section nav — small inline list of anchor links. */
+.rvx-hero-jump {
+  margin-top: 22px;
+  display: flex; flex-wrap: wrap; gap: 6px 18px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.10em; text-transform: uppercase;
+}
+.rvx-hero-jump a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+  transition: color 140ms, border-color 140ms;
+}
+.rvx-hero-jump a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* =========================================================
+   FILTER BAR (sticky)
+   ========================================================= */
+.rvx-filterbar {
+  position: sticky;
+  top: 71px; /* sits just below the site header */
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  border-top: 1px solid var(--rule);
+}
+/* Sections targeted by the in-page nav (`#featured #archive #method
+   #authors`) need scroll-margin to clear the sticky header + filter
+   bar; otherwise an anchor scroll lands behind the chrome. */
+.rvx-section[id] { scroll-margin-top: 150px; }
+@media (max-width: 760px) {
+  .rvx-section[id] { scroll-margin-top: 120px; }
+}
+.rvx-filterbar-inner {
+  display: flex; align-items: stretch; gap: 24px;
+  padding: 14px 0;
+  min-height: 64px;
+}
+.rvx-fb-vrule {
+  width: 1px; background: var(--rule);
+  align-self: stretch;
+}
+.rvx-fb-group {
+  display: flex; align-items: center; gap: 14px;
+  min-width: 0;
+}
+.rvx-fb-brands { flex: 1 1 auto; min-width: 0; }
+.rvx-fb-years, .rvx-fb-sort { flex: 0 0 auto; }
+
+.rvx-fb-label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.rvx-chip-row {
+  display: flex; gap: 6px; overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0; /* keep focus rings visible */
+}
+.rvx-chip-row::-webkit-scrollbar { display: none; }
+
+.rvx-chip {
+  white-space: nowrap;
+  /* Touch target on desktop: ~32px tall (compact). Mobile bump below
+     to 40px via the media query so chips reach the WCAG threshold
+     for tap precision. */
+  padding: 8px 14px;
+  min-height: 36px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background 140ms, color 140ms, border-color 140ms;
+  cursor: pointer;
+}
+.rvx-chip:hover { border-color: var(--ink); }
+.rvx-chip .cnt {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+.rvx-chip.active {
+  background: var(--ink); color: var(--bg); border-color: var(--ink);
+}
+.rvx-chip.active .cnt { color: rgba(11,12,13,0.55); }
+body:not(.light) .rvx-chip.active { background: var(--pop); color: var(--ink); border-color: var(--pop); }
+body:not(.light) .rvx-chip.active .cnt { color: rgba(11,12,13,0.55); }
+
+.rvx-chip-year {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* sort */
+.rvx-sort-wrap { position: relative; }
+.rvx-sort-btn {
+  border: 1px solid var(--rule);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  display: inline-flex; gap: 8px; align-items: center;
+  white-space: nowrap;
+}
+.rvx-sort-btn:hover { border-color: var(--ink); }
+.rvx-sort-btn .caret { font-size: 10px; color: var(--ink-soft); }
+.rvx-sort-menu {
+  position: absolute; right: 0; top: calc(100% + 6px);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  min-width: 180px; z-index: 5;
+  padding: 6px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+.rvx-sort-menu button {
+  display: block; width: 100%; text-align: left;
+  padding: 8px 10px; font-family: var(--sans); font-size: 13px;
+  border-radius: 4px;
+}
+.rvx-sort-menu button:hover { background: var(--rule); }
+.rvx-sort-menu button.active { color: var(--accent); font-weight: 600; }
+
+/* mobile-only "Filter ▾" trigger */
+.rvx-fb-mobile {
+  display: none;
+  border: 1px solid var(--rule);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.rvx-fb-mobile span { font-size: 9px; margin-left: 6px; }
+
+/* Search-active banner — surfaces the current ?q= filter so the user
+   knows the list is narrowed, plus a 1-click escape hatch. Lives
+   below the sticky filterbar (non-sticky itself). */
+.rvx-qbanner {
+  background: rgba(255,122,82,0.10);
+  border-bottom: 1px solid var(--rule);
+}
+.rvx-qbanner-inner {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 12px 0;
+  font-family: var(--mono); font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.rvx-qbanner-label {
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--ink-soft); font-size: 10px;
+}
+.rvx-qbanner-q {
+  font-family: var(--serif); font-style: italic;
+  font-size: 16px; color: var(--ink);
+}
+.rvx-qbanner-clear {
+  margin-left: auto;
+  border: 1px solid var(--rule);
+  background: transparent; color: var(--ink);
+  padding: 8px 14px;
+  min-height: 36px;
+  border-radius: 999px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer;
+  transition: background 140ms, color 140ms;
+}
+.rvx-qbanner-clear:hover {
+  background: var(--accent); color: var(--bg); border-color: var(--accent);
+}
+
+/* Brand-hub quicklinks — flat link graph from the archive to every
+   brand entity page. Lives BELOW the sticky filter bar (not inside
+   it) so it doesn't bloat the sticky context to multi-row height on
+   mobile. Wraps on desktop; collapses to a horizontally-scrolling
+   chip row on narrow viewports so the 16+ pills don't overflow. */
+.rvx-fb-hubs {
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+.rvx-fb-hubs-inner {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 14px;
+  padding: 14px 0 16px;
+  font-size: 13px; line-height: 1.4;
+  color: var(--ink-soft);
+}
+.rvx-fb-hubs-label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+.rvx-fb-hubs-list {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.rvx-fb-hubs-list a {
+  display: inline-block;
+  padding: 8px 12px;
+  min-height: 36px;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.06em;
+  transition: border-color 140ms, color 140ms, background 140ms;
+}
+.rvx-fb-hubs-list a:hover {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  /* Horizontal scroll on small screens — 16 chips can't ever wrap
+     gracefully on a 380px viewport, so let the user swipe. The label
+     stays visible at the start of the scroll track. */
+  .rvx-fb-hubs-inner {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .rvx-fb-hubs-list { flex-wrap: nowrap; }
+  .rvx-fb-hubs-list a { white-space: nowrap; }
+}
+
+.rvx-fb-sheet {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0.55);
+  display: flex; align-items: flex-end;
+}
+.rvx-fb-sheet-inner {
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+  width: 100%;
+  max-height: 80vh; overflow: auto;
+  padding: 24px;
+}
+.rvx-fb-sheet-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 14px; margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.rvx-fb-sheet-head h6 {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+}
+.rvx-fb-sheet-head button {
+  font-size: 24px; line-height: 1; color: var(--ink);
+  /* Bump from 32→44 px to match WCAG mobile touch target. */
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: transparent;
+  cursor: pointer;
+}
+.rvx-fb-sheet-block { margin-bottom: 18px; }
+.rvx-fb-sheet-block h6 {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 10px;
+}
+.rvx-fb-sheet-block .rvx-chip-row { flex-wrap: wrap; }
+.rvx-sort-list { display: flex; flex-direction: column; gap: 6px; }
+.rvx-sort-list button {
+  text-align: left; padding: 12px 14px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  font-family: var(--sans); font-size: 13px;
+}
+.rvx-sort-list button.active {
+  background: var(--ink); color: var(--bg); border-color: var(--ink);
+}
+
+/* =========================================================
+   SECTION + SECTION HEAD
+   ========================================================= */
+.rvx-section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.rvx-shead {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 28px; align-items: end;
+  margin-bottom: 36px;
+}
+.rvx-shead-num {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-soft);
+  align-self: end;
+  padding-bottom: 10px;
+}
+.rvx-shead-title {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 0.98; letter-spacing: -0.025em;
+}
+.rvx-shead-title em { font-style: italic; color: var(--accent); }
+.rvx-shead-eyebrow {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+  align-self: end;
+  text-align: right;
+  padding-bottom: 10px;
+}
+
+/* =========================================================
+   FEATURED GRID — calm 3-column reference index
+   ========================================================= */
+.rvx-fgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 24px;
+}
+.rvx-fcard {
+  display: flex; flex-direction: column;
+  background: transparent;
+  text-decoration: none; color: inherit;
+  transition: transform 240ms ease;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+.rvx-fcard:hover { transform: translateY(-2px); }
+
+.rvx-fcard-photo {
+  position: relative;
+  height: 220px;
+  background: var(--paper);
+  overflow: hidden;
+  display: grid; place-items: center;
+  transition: background 200ms ease;
+}
+.rvx-fcard:hover .rvx-fcard-photo { background: color-mix(in oklab, var(--paper) 80%, var(--ink)); }
+
+/* The <Picture> component wraps the <img> in <picture>; the earlier
+   rule `.rvx-fcard-photo > img` only matched a direct-child img and
+   stopped matching once we adopted <Picture>. Result: photos rendered
+   at their intrinsic 400×267 HTML attributes inside the 220 px-tall
+   container and got squashed by the grid placement.
+   Match BOTH the wrapping <picture> AND the inner <img> so the
+   contained-photo constraint survives no matter which path the
+   renderer takes (legacy direct <img>, new <Picture> wrapper). */
+.rvx-fcard-photo > picture,
+.rvx-fcard-photo > img {
+  position: relative; z-index: 1;
+  max-width: 80%; max-height: 80%;
+  display: block;
+  transition: transform 320ms ease;
+}
+.rvx-fcard-photo > picture > img,
+.rvx-fcard-photo > img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.rvx-fcard:hover .rvx-fcard-photo > picture,
+.rvx-fcard:hover .rvx-fcard-photo > img { transform: scale(1.04); }
+
+.rvx-fcard-brand {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  background: rgba(0,0,0,0.78); color: #fff;
+  padding: 4px 8px;
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+}
+body.light .rvx-fcard-brand { background: var(--ink); color: var(--bg); }
+
+.rvx-fcard-scorecircle {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--display); font-weight: 400;
+  font-size: 19px; line-height: 1;
+  letter-spacing: -0.01em;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+}
+.rvx-sc-green { background: #2c7a52; color: #fff; }
+.rvx-sc-amber { background: #c4922b; color: #fff; }
+.rvx-sc-red   { background: #b14848; color: #fff; }
+body.light .rvx-sc-green { background: #1f7a4d; }
+body.light .rvx-sc-amber { background: #a67014; }
+body.light .rvx-sc-red   { background: #a0392b; }
+
+.rvx-fcard-body { padding: 16px 2px 4px; display: flex; flex-direction: column; }
+.rvx-fcard-body h3 {
+  font-family: var(--serif); font-weight: 500;
+  font-size: 22px; line-height: 1.2; letter-spacing: -0.012em;
+  margin-bottom: 8px;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 220ms ease;
+  padding-bottom: 1px;
+}
+.rvx-fcard:hover .rvx-fcard-body h3 {
+  background-size: 100% 1px;
+  color: var(--accent);
+}
+.rvx-fcard-excerpt {
+  font-size: 13px; line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.rvx-fcard-foot {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-soft);
+  display: flex; gap: 8px; align-items: center;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.rvx-fcard-foot .dot { opacity: 0.4; }
+
+.rvx-featured-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+.rvx-featured-note {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.rvx-ghost-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  border: 1px solid var(--rule);
+  padding: 14px 22px; border-radius: 999px;
+  font-family: var(--mono); font-size: 12px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 600;
+  transition: background 140ms, color 140ms, border-color 140ms;
+}
+.rvx-ghost-btn:hover {
+  background: var(--ink); color: var(--bg); border-color: var(--ink);
+}
+body:not(.light) .rvx-ghost-btn:hover { background: var(--pop); color: var(--ink); border-color: var(--pop); }
+
+.rvx-empty {
+  padding: 60px 0; text-align: center;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.rvx-empty p:first-child {
+  font-family: var(--display); font-size: 28px; margin-bottom: 8px;
+}
+.rvx-empty-hint {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* =========================================================
+   SCORE PILLS / RINGS
+   ========================================================= */
+.rvx-ring-sm {
+  position: relative; width: 52px; height: 52px;
+}
+.rvx-ring-sm svg {
+  position: absolute; inset: 0;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
+}
+.rvx-ring-sm .num {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: var(--display); font-weight: 400;
+  font-size: 20px; line-height: 1; color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.rv-pill {
+  display: inline-flex; align-items: baseline;
+  padding: 4px 10px;
+  font-family: var(--display); font-weight: 400;
+  font-size: 18px; line-height: 1;
+  border: 1px solid transparent;
+  letter-spacing: -0.01em;
+}
+.rv-pill b { font-weight: 400; }
+.rv-pill-sm { padding: 3px 8px; font-size: 14px; min-width: 36px; justify-content: center; }
+.rv-pill-green { background: rgba(78,194,136,0.14); color: #4ec288; border-color: rgba(78,194,136,0.3); }
+.rv-pill-amber { background: rgba(232,179,74,0.14); color: #e8b34a; border-color: rgba(232,179,74,0.3); }
+.rv-pill-red   { background: rgba(227,107,107,0.14); color: #e36b6b; border-color: rgba(227,107,107,0.3); }
+body.light .rv-pill-green { background: rgba(31,122,77,0.10); color: #1f7a4d; border-color: rgba(31,122,77,0.25); }
+body.light .rv-pill-amber { background: rgba(154,108,32,0.10); color: #8a5a18; border-color: rgba(154,108,32,0.25); }
+body.light .rv-pill-red   { background: rgba(192,57,43,0.10); color: #a93c2c; border-color: rgba(192,57,43,0.25); }
+
+/* =========================================================
+   METHOD CARDS
+   ========================================================= */
+.rvx-mgrid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.rvx-mcard {
+  display: flex; flex-direction: column;
+  padding: 32px 28px;
+  border: 1px solid var(--rule);
+  text-decoration: none; color: inherit;
+  min-height: 280px;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.rvx-mcard:hover { transform: translateY(-3px); }
+
+.rvx-mcard-paper { background: var(--paper); }
+.rvx-mcard-accent { background: var(--accent); color: #1a0f08; border-color: var(--accent); }
+.rvx-mcard-pop { background: var(--pop); color: #0b0c0d; border-color: var(--pop); }
+
+.rvx-mcard-kicker {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  opacity: 0.75; margin-bottom: 16px;
+}
+.rvx-mcard h3 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(26px, 2.4vw, 34px); line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.rvx-mcard p {
+  font-family: var(--serif); font-size: 16px; line-height: 1.5;
+  opacity: 0.88;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  margin-bottom: 18px;
+}
+.rvx-mcard-cta {
+  margin-top: auto;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  font-weight: 600;
+  display: inline-flex; gap: 8px; align-items: center;
+}
+.rvx-mcard:hover .rvx-mcard-cta span { transform: translateX(4px); transition: transform 160ms ease; }
+
+/* =========================================================
+   ARCHIVE
+   ========================================================= */
+.rvx-archive { background: var(--bg); }
+
+.rvx-archive-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.rvx-rail { position: relative; }
+.rvx-rail-inner {
+  position: sticky; top: 160px;
+  padding-left: 20px;
+  max-height: calc(100vh - 200px); overflow: auto;
+  scrollbar-width: thin;
+}
+.rvx-rail-line {
+  position: absolute; left: 6px; top: 22px; bottom: 0;
+  width: 1px; background: var(--rule);
+}
+.rvx-rail-title {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+  padding-left: 0;
+  margin-left: -20px;
+}
+.rvx-rail-year { margin-bottom: 22px; position: relative; }
+.rvx-rail-y {
+  display: block;
+  font-family: var(--display); font-weight: 400;
+  font-size: 28px; line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 0;
+}
+.rvx-rail-y::before {
+  content: ""; position: absolute;
+  left: -20px; top: 12px;
+  width: 13px; height: 1px;
+  background: var(--ink);
+}
+.rvx-rail-months {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.rvx-rail-months li a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px; align-items: center;
+  padding: 5px 0;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  position: relative;
+  transition: color 140ms;
+}
+.rvx-rail-months li a:hover { color: var(--ink); }
+.rvx-rail-months li a .dot {
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  transition: background 160ms, border-color 160ms, transform 160ms;
+}
+.rvx-rail-months li a .lab {
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+.rvx-rail-months li a .cnt {
+  font-size: 10px; opacity: 0.55;
+}
+.rvx-rail-months li.active a { color: var(--accent); }
+.rvx-rail-months li.active a .dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translate(-50%, -50%) scale(1.4);
+  box-shadow: 0 0 0 4px rgba(255,122,82,0.15);
+}
+
+.rvx-archive-mobile-rail { display: none; }
+
+.rvx-archive-list {
+  display: flex; flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.rvx-archive-year {}
+.rvx-year-marker {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 18px;
+}
+.rvx-year-num {
+  font-family: var(--display); font-style: italic; font-weight: 400;
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 0.9; letter-spacing: -0.03em;
+  color: var(--ink-soft);
+  opacity: 0.4;
+}
+.rvx-year-rule {
+  flex: 1; height: 1px; background: var(--rule);
+}
+
+.rvx-archive-month {
+  margin-bottom: 32px;
+  scroll-margin-top: 200px;
+}
+.rvx-archive-month-empty { display: none; }
+
+.rvx-month-h {
+  display: flex; align-items: baseline; gap: 18px;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.rvx-month-h em {
+  font-style: italic; color: var(--accent);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+}
+.rvx-month-cnt {
+  margin-left: auto;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft);
+  font-style: normal;
+}
+
+.rvx-rows {
+  display: flex; flex-direction: column;
+}
+.rvx-arow {
+  display: grid;
+  grid-template-columns: 76px 110px 1fr 64px;
+  gap: 18px; align-items: center;
+  padding: 9px 12px 9px 10px;
+  margin: 0 -12px;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none; color: inherit;
+  font-size: 13px; line-height: 1.3;
+  transition: background 140ms;
+}
+.rvx-arow:hover { background: var(--paper); }
+.rvx-arow-hidden { display: none; }
+.rvx-arow-date {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-soft);
+  font-feature-settings: "tnum";
+}
+.rvx-arow-brand {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.7;
+}
+.rvx-arow-title {
+  font-family: var(--serif); font-weight: 500;
+  font-size: 16px; line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rvx-arow:hover .rvx-arow-title { color: var(--accent); }
+.rvx-arow-score { justify-self: end; }
+
+/* =========================================================
+   TEAM STRIP
+   ========================================================= */
+.rvx-team { background: var(--paper); }
+.rvx-team-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.rvx-tcard {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 22px 20px;
+  display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  transition: transform 200ms ease, border-color 200ms ease;
+  position: relative;
+  min-height: 240px;
+}
+.rvx-tcard:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+.rvx-tcard-avatar {
+  position: relative;
+  width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center;
+  margin-bottom: 16px;
+  font-family: var(--display); font-size: 22px; color: #0b0c0d;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  overflow: hidden;
+}
+.rvx-tcard-avatar picture,
+.rvx-tcard-avatar img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.rvx-tcard-name {
+  font-family: var(--serif); font-weight: 500;
+  font-size: 18px; line-height: 1.2;
+  margin-bottom: 4px;
+}
+.rvx-tcard-role {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.rvx-tcard-spec {
+  font-family: var(--serif); font-style: italic;
+  font-size: 14px; line-height: 1.4;
+  color: var(--ink); opacity: 0.85;
+  margin-bottom: 16px;
+  flex: 1;
+}
+.rvx-tcard-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.rvx-tcard-count {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+.rvx-tcard-count b {
+  font-family: var(--display); font-size: 16px; font-weight: 400;
+  color: var(--ink); letter-spacing: -0.01em;
+  margin-right: 2px;
+}
+.rvx-tcard-link {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity 160ms, transform 160ms;
+}
+.rvx-tcard:hover .rvx-tcard-link {
+  opacity: 1; transform: translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+  .rvx-archive-grid { grid-template-columns: 200px 1fr; gap: 32px; }
+  .rvx-team-strip { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 1100px) {
+  .rvx-fgrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .rvx-mgrid { grid-template-columns: 1fr; }
+  .rvx-fgrid { grid-template-columns: 1fr; gap: 22px; }
+  .rvx-fcard-photo { height: 200px; }
+  .rvx-shead { grid-template-columns: 1fr; gap: 8px; }
+  .rvx-shead-num, .rvx-shead-eyebrow { padding-bottom: 0; text-align: left; }
+}
+
+@media (max-width: 760px) {
+  .rvx-section { padding: 56px 0; }
+  .rvx-hero { padding: 36px 0 28px; }
+
+  .rvx-filterbar { top: 60px; }
+  .rvx-filterbar-inner { gap: 12px; padding: 12px 0; min-height: 56px; }
+  .rvx-fb-years, .rvx-fb-sort, .rvx-fb-vrule { display: none; }
+  .rvx-fb-mobile { display: inline-flex; align-items: center; }
+  .rvx-fb-brands { flex: 1 1 auto; }
+
+  .rvx-archive-grid { grid-template-columns: 1fr; gap: 0; }
+  .rvx-rail { display: none; }
+  .rvx-archive-mobile-rail {
+    display: block;
+    position: sticky; top: 116px; z-index: 30;
+    margin: 0 -12px 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+  .rvx-archive-mobile-rail summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .rvx-archive-mobile-rail summary::-webkit-details-marker { display: none; }
+  .rvx-archive-mobile-rail summary strong {
+    color: var(--ink); font-family: var(--display);
+    font-size: 18px; font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .rvx-archive-mobile-rail summary .caret { margin-left: auto; }
+  .rvx-archive-mobile-rail ul {
+    list-style: none; padding: 8px 0; margin: 0;
+    max-height: 60vh; overflow: auto;
+    border-top: 1px solid var(--rule);
+  }
+  .rvx-archive-mobile-rail li a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 16px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .rvx-archive-mobile-rail li a.active { color: var(--accent); }
+  .rvx-archive-mobile-rail li a .cnt { color: var(--ink-soft); font-size: 10px; }
+
+  .rvx-arow {
+    grid-template-columns: 76px 1fr;
+    grid-template-rows: auto auto;
+    row-gap: 6px; column-gap: 14px;
+    padding: 12px;
+  }
+  .rvx-arow-date { grid-column: 1; grid-row: 1; }
+  .rvx-arow-brand { grid-column: 2; grid-row: 1; justify-self: start; }
+  .rvx-arow-title { grid-column: 1 / span 2; grid-row: 2; white-space: normal; }
+  .rvx-arow-score { grid-column: 2; grid-row: 1; justify-self: end; }
+
+  .rvx-month-h { font-size: 26px; }
+  .rvx-year-num { font-size: 44px; }
+
+  .rvx-team-strip {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -32px; padding: 0 32px 8px;
+  }
+  .rvx-team-strip::-webkit-scrollbar { display: none; }
+  .rvx-tcard { scroll-snap-align: center; }
+
+  .rvx-featured-foot { flex-direction: column-reverse; align-items: stretch; }
+  .rvx-ghost-btn { justify-content: center; }
+}

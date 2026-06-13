@@ -1,0 +1,364 @@
+/* ====================================================================
+   Ranking-list page — /rankings/<slug>
+
+   One bordered card per phone, mirroring the smartzone.de bestenliste
+   layout. Everything (rank pill, brand eyebrow, phone name, score chip,
+   photo, CTAs, specs, pros/cons) lives INSIDE the card — no floating
+   elements outside.
+
+   The hero is intentionally minimal — title + subtitle + breadcrumb.
+   No "Updated" or "Tested N phones" meta block, no "Jump to" Toc:
+   readers care about the cards, not the chrome around them.
+
+   Below the title sits a row of sibling-ranking pills so a reader on
+   "Best phones €170-270" can hop straight to "Best phones €270-400"
+   without going back to /rankings.
+   ==================================================================== */
+
+/* ---------- HERO ---------- */
+.rl-hero {
+  padding: 48px 0 22px;
+}
+.rl-crumb {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+.rl-crumb a {
+  color: var(--ink-soft); text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.rl-crumb a:hover { color: var(--accent); border-color: var(--accent); }
+.rl-crumb .sep { margin: 0 10px; opacity: 0.5; }
+.rl-crumb .current { color: var(--ink); }
+
+.rl-title {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(44px, 5.6vw, 84px); line-height: 0.96;
+  letter-spacing: -0.025em; margin: 0 0 14px; color: var(--ink);
+}
+.rl-title em { font-style: italic; color: var(--accent); }
+.rl-sub {
+  font-family: var(--serif); font-style: italic;
+  font-size: 19px; line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 640px; margin: 0;
+}
+
+/* ---------- SIBLING-RANKING PILLS ---------- */
+.rl-peers {
+  padding: 14px 0 30px;
+  border-bottom: 1px solid var(--rule);
+}
+.rl-peers-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.rl-peer {
+  display: inline-flex; align-items: center;
+  padding: 9px 16px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.10em; text-transform: uppercase;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
+}
+.rl-peer:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+.rl-peer.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* ---------- CARD LIST ---------- */
+.rl-list { padding: 40px 0 80px; }
+.rl-list .container { display: flex; flex-direction: column; gap: 28px; }
+
+/* ---------- ENTRY CARD ----------
+   Single bordered container. Two-row stack:
+     1) head — rank pill, name+brand, score chip
+     2) body — photo column (image + CTA stack) | content column (specs + pros/cons)
+
+   Scroll-margin-top keeps in-page #rank-N anchors clear of the sticky
+   header. */
+.rl-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 28px 32px;
+  scroll-margin-top: 100px;
+}
+
+/* --- Card head --- */
+.rl-card-head {
+  display: flex; align-items: center; gap: 16px;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+.rl-rank-pill {
+  display: inline-flex; align-items: center;
+  padding: 6px 12px;
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.rl-name-block { min-width: 0; flex: 1; }
+.rl-brand {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.20em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.rl-name {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(22px, 2.5vw, 30px); line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Score chip — small, monospace, sits at the right edge of the head.
+   Dezent: it's the second eyebrow-level signal, not a billboard. */
+.rl-score-chip {
+  display: inline-flex; align-items: baseline; gap: 2px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  flex-shrink: 0;
+  font-family: var(--display); line-height: 1;
+}
+.rl-score-chip .num {
+  font-size: 22px; font-weight: 400; color: var(--accent);
+  letter-spacing: -0.015em;
+}
+.rl-score-chip .den {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.06em; color: var(--ink-soft);
+}
+
+/* --- Card body --- */
+.rl-card-body {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.rl-photo-col {
+  display: flex; flex-direction: column; gap: 14px;
+  min-width: 0;
+}
+.rl-photo {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  display: grid; place-items: center;
+  overflow: hidden;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.rl-photo img,
+.rl-photo picture {
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+  display: block;
+}
+
+/* --- CTA stack — Read review (wide) + Amazon | AliExpress (split) --- */
+.rl-cta-stack {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.rl-cta-primary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--ink); color: var(--bg);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.rl-cta-primary:hover {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+  transform: translateY(-1px);
+}
+.rl-cta-soon {
+  display: block;
+  padding: 14px 18px;
+  background: transparent;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* Amazon + AliExpress side-by-side split row.
+   Logo-only: the wordmark IS the label, no redundant text next to it.
+   White tile (locked with !important to defeat any theme-aware
+   override) so both brand wordmarks stay readable on the dark card.
+   The logos themselves use dark/coloured ink, so a white tile is
+   non-negotiable — without it the Amazon wordmark would be black on
+   dark-grey and invisible. */
+.rl-cta-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.rl-shop {
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px 18px;
+  background: #fff !important;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  text-decoration: none;
+  min-height: 56px;
+  box-sizing: border-box;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.rl-shop:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -8px rgba(0,0,0,0.30);
+}
+.rl-shop img {
+  max-width: 100%;
+  max-height: 28px;
+  width: auto; height: auto;
+  object-fit: contain;
+  display: block;
+}
+/* Belt-and-braces — explicit dark-mode override so even if a future
+   theme rule tries to flip the background we stay white. */
+body.dark .rl-shop { background: #fff !important; }
+
+.rl-tested {
+  margin-top: 2px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* --- Content column (specs + pros/cons side-by-side) --- */
+.rl-content-col {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  min-width: 0;
+}
+.rl-block { min-width: 0; }
+.rl-block-head {
+  display: flex; align-items: center; gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--accent);
+}
+.rl-block-head .ico { color: var(--accent); display: inline-grid; place-items: center; }
+.rl-block-head h3 {
+  font-family: var(--display); font-weight: 400;
+  font-size: 19px; letter-spacing: -0.012em;
+  margin: 0; color: var(--ink);
+}
+
+/* Specs definition-list — label-first, two-column flow. */
+.rl-specs {
+  display: grid; grid-template-columns: 160px minmax(0, 1fr);
+  gap: 10px 16px;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px; line-height: 1.45;
+}
+.rl-specs dt {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.10em; text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin: 0;
+}
+.rl-specs dd {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif); font-size: 14px;
+}
+
+/* Pros / cons — bulleted, +/− glyphs in green/red. */
+.rl-pros, .rl-cons {
+  list-style: none; margin: 0 0 6px; padding: 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.rl-pros li, .rl-cons li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-family: var(--serif); font-size: 14px; line-height: 1.4;
+  color: var(--ink);
+}
+.rl-bullet {
+  display: inline-grid; place-items: center;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  font-family: var(--mono); font-weight: 700; font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  line-height: 1;
+}
+.rl-bullet.plus  { background: oklch(0.72 0.18 145); color: #0b0c0d; }
+.rl-bullet.minus { background: oklch(0.62 0.20 27);  color: #fff; }
+
+.rl-note {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px; line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---------- EMPTY STATE ---------- */
+.rl-empty {
+  padding: 64px 0 96px;
+  text-align: center;
+}
+.rl-empty h2 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 44px);
+  letter-spacing: -0.022em;
+  margin: 0 0 14px;
+}
+.rl-empty p {
+  font-family: var(--serif); font-size: 16px; line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 560px; margin: 0 auto 8px;
+}
+.rl-empty a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 960px) {
+  .rl-card-body { grid-template-columns: 1fr; gap: 24px; }
+  .rl-content-col { grid-template-columns: 1fr; gap: 24px; }
+  .rl-photo { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) {
+  .rl-card { padding: 22px 18px; }
+  .rl-card-head { gap: 10px; flex-wrap: wrap; }
+  .rl-rank-pill { font-size: 10px; padding: 5px 10px; }
+  .rl-name { font-size: 20px; }
+  .rl-score-chip { padding: 4px 10px; }
+  .rl-score-chip .num { font-size: 18px; }
+  .rl-specs { grid-template-columns: 120px minmax(0, 1fr); gap: 8px 12px; font-size: 13px; }
+  .rl-specs dt { font-size: 10px; }
+  .rl-specs dd { font-size: 13px; }
+}
